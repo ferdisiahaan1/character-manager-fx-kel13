@@ -7,7 +7,7 @@ Mata Kuliah Java Visual (SIH-6406) · UNPRI Prodi Sistem Informasi.
 ## Anggota dan Peran
 | Nama | NIM | Peran | Username GitHub | Branch |
 |------|-----|-------|-----------------|--------|
-| [Nama Ketua] | [NIM] | Model Manager      | [username] | feature/model |
+| [Ferdi Wilson Herwansyah] | [253303621227] | Model Manager      | [ferdisiahan1] | feature/model |
 | [Nama Anggota 1] | [NIM] | View Manager       | [username] | feature/view |
 | [Nama Anggota 2] | [NIM] | Controller Manager | [username] | feature/controller |
 
