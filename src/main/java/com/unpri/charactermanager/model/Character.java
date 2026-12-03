@@ -1,44 +1,91 @@
 package com.unpri.charactermanager.model;
 
-public final class Character {
+public class Character {
+    public static final int MIN_LEVEL = 1;
+    public static final int MAX_LEVEL = 99;
 
-    private final String name;
-    private final CharacterType type;
-    private final int level;
+    private int id;
+    private String name;
+    private CharacterType type;
+    private int level;
+    private int hitPoints;
+    private int attackPower;
+    private int mana;
 
     public Character(String name, CharacterType type, int level) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nama wajib diisi");
+            throw new IllegalArgumentException("Nama karakter tidak boleh kosong.");
         }
         if (type == null) {
-            throw new IllegalArgumentException("Tipe karakter wajib dipilih");
+            throw new IllegalArgumentException("Role karakter tidak boleh null.");
         }
-        if (level < 1 || level > 99) {
-            throw new IllegalArgumentException("Level harus antara 1 dan 99");
-        }
+        validateLevel(level);
 
         this.name = name.trim();
         this.type = type;
         this.level = level;
+        this.hitPoints = calculateBaseHP();
+        this.attackPower = calculateBaseAttack();
+        this.mana = 100;
     }
 
-    public String getName() {
-        return name;
+    public Character(int id, String name, CharacterType type, int level, int hitPoints, int attackPower) {
+        this(name, type, level);
+        this.id = id;
+        this.hitPoints = hitPoints;
+        this.attackPower = attackPower;
     }
 
-    public CharacterType getType() {
-        return type;
+    private void validateLevel(int level) {
+        if (level < MIN_LEVEL || level > MAX_LEVEL) {
+            throw new IllegalArgumentException(
+                    "Level karakter harus berada di antara " + MIN_LEVEL + " hingga " + MAX_LEVEL + ".");
+        }
     }
 
-    public int getLevel() {
-        return level;
+    private int calculateBaseHP() {
+        return 100 + (level * 10);
     }
 
-    public int getHitPoints() {
-        return level * 10;
+    private int calculateBaseAttack() {
+        return 10 + (level * 5);
     }
 
-    public int getAttackPower() {
-        return level * 2;
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public CharacterType getType() { return type; }
+    public int getLevel() { return level; }
+    public int getHitPoints() { return hitPoints; }
+    public int getAttackPower() { return attackPower; }
+    public int getMana() { return mana; }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setLevel(int level) {
+        validateLevel(level);
+        this.level = level;
+        this.hitPoints = calculateBaseHP();
+        this.attackPower = calculateBaseAttack();
+    }
+
+    public void setMana(int mana) {
+        this.mana = mana;
+    }
+
+    public boolean isAlive() {
+        return this.hitPoints > 0;
+    }
+
+    @Override
+    public String toString() {
+        return "Character{id=" + id +
+               ", name='" + name + '\'' +
+               ", type=" + type +
+               ", level=" + level +
+               ", hp=" + hitPoints +
+               ", atk=" + attackPower +
+               ", mana=" + mana + '}';
     }
 }
