@@ -38,18 +38,18 @@
       </VBox>
    </left>
    <center>
-      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
          <content>
-            <VBox fx:id="cardsBox" prefHeight="200.0" prefWidth="100.0" />
+            <VBox fx:id="cardsBox" spacing="8.0" />
          </content>
       </ScrollPane>
    </center>
    <bottom>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
          <children>
             <Label fx:id="statusLabel" text="Label" />
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="avgLevelLabel" text="Label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="avgLevelLabel" text="Rata-rata level: 0.0" />
          </children>
       </HBox>
    </bottom>
