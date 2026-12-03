@@ -1,5 +1,5 @@
 # character-manager-fx-kel13
-# Character Manager FX v0.7 — Kelompok [Kode Kelompok]
+# Character Manager FX v0.7 — Kelompok [13]
 
 Migrasi Character Manager dari Swing (v0.6) ke JavaFX + FXML (v0.7).
 Mata Kuliah Java Visual (SIH-6406) · UNPRI Prodi Sistem Informasi.
@@ -8,8 +8,8 @@ Mata Kuliah Java Visual (SIH-6406) · UNPRI Prodi Sistem Informasi.
 | Nama | NIM | Peran | Username GitHub | Branch |
 |------|-----|-------|-----------------|--------|
 | [Ferdi Wilson Herwansyah] | [253303621227] | Model Manager      | [ferdisiahan1] | feature/model |
-| [Nama Anggota 1] | [NIM] | View Manager       | [username] | feature/view |
-| [Nama Anggota 2] | [NIM] | Controller Manager | [username] | feature/controller |
+| [Alyka Shakira Lubis] | [253303621229] | View Manager       | [Alyka19] | feature/view |
+| [Johanes Noel Simbolon] | [253303621218] | Controller Manager | [johanessimbolon97-afk] | feature/controller |
 
 ## Teknologi
 Java 17 · JavaFX 21 · Maven · Scene Builder · VS Code
