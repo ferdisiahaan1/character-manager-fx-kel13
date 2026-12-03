@@ -1,5 +1,5 @@
 # character-manager-fx-kel13
-# Character Manager FX v0.7 — Kelompok [Kode Kelompok]
+# Character Manager FX v0.7 — Kelompok [13]
 
 Migrasi Character Manager dari Swing (v0.6) ke JavaFX + FXML (v0.7).
 Mata Kuliah Java Visual (SIH-6406) · UNPRI Prodi Sistem Informasi.
