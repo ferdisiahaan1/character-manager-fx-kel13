@@ -67,8 +67,8 @@
                            style="-fx-font-size: 12px; -fx-text-fill: #636e72; -fx-font-weight: bold;"/>
                 </HBox>
 
-                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
-                            style="-fx-background-color: transparent; -fx-background: transparent;">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                            style="-fx-background-color: transparent; -fx-background: transparent; -fx-control-inner-background: transparent;">
                     <content>
                         <VBox fx:id="cardsBox" spacing="8">
                             <padding>
