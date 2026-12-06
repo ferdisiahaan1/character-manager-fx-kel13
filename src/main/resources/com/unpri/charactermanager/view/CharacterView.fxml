@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -13,80 +12,46 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.unpri.charactermanager.view.CharacterController"
-            prefWidth="820" prefHeight="520"
-            style="-fx-background-color: #f4f6f8;">
-
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="12"
-              style="-fx-background-color: #1e272e; -fx-padding: 14 20;">
-            <Label text="Character Manager v0.7"
-                   style="-fx-text-fill: #ffffff; -fx-font-size: 18px; -fx-font-weight: bold;"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="countLabel" text="0 karakter"
-                   style="-fx-text-fill: #00d8d6; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-        </HBox>
-    </top>
-
-    <center>
-        <HBox spacing="16" style="-fx-padding: 18;">
-            <VBox spacing="10" prefWidth="290"
-                  style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
-                <Label text="Form Karakter"
-                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e272e;"/>
-
-                <Label text="Nama Karakter" style="-fx-text-fill: #2f3640;"/>
-                <TextField fx:id="nameField" promptText="Contoh: Arjuna"/>
-
-                <Label text="Tipe / Role" style="-fx-text-fill: #2f3640;"/>
-                <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
-
-                <Label text="Level (1 - 99)" style="-fx-text-fill: #2f3640;"/>
-                <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity"/>
-
-                <Label fx:id="messageLabel" text=" " wrapText="true"
-                       style="-fx-font-size: 12px; -fx-padding: 4 0 0 0;"/>
-
-                <HBox spacing="10" style="-fx-padding: 6 0 0 0;">
-                    <Button text="Simpan" onAction="#handleSave" maxWidth="Infinity" HBox.hgrow="ALWAYS"
-                            style="-fx-background-color: #0984e3; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;"/>
-                    <Button text="Reset" onAction="#handleReset"
-                            style="-fx-background-color: #dfe6e9; -fx-text-fill: #2d3436; -fx-cursor: hand;"/>
-                </HBox>
-            </VBox>
-
-            <VBox spacing="10" HBox.hgrow="ALWAYS"
-                  style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="Daftar Karakter"
-                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e272e;"/>
-                    <Region HBox.hgrow="ALWAYS"/>
-                    <Label fx:id="avgLevelLabel" text="Rata-rata level: 0.0"
-                           style="-fx-font-size: 12px; -fx-text-fill: #636e72; -fx-font-weight: bold;"/>
-                </HBox>
-
-                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
-                            style="-fx-background-color: transparent; -fx-background: transparent;">
-                    <content>
-                        <VBox fx:id="cardsBox" spacing="8">
-                            <padding>
-                                <Insets top="4" right="4" bottom="4" left="4"/>
-                            </padding>
-                        </VBox>
-                    </content>
-                </ScrollPane>
-            </VBox>
-        </HBox>
-    </center>
-
-    <bottom>
-        <HBox alignment="CENTER_LEFT"
-              style="-fx-background-color: #e9ecef; -fx-padding: 8 20; -fx-border-color: #dcdde1; -fx-border-width: 1 0 0 0;">
-            <Label fx:id="statusLabel" text="Total: 0 karakter  |  Siap"
-                   style="-fx-font-size: 12px; -fx-text-fill: #2f3640;"/>
-        </HBox>
-    </bottom>
-
+<BorderPane prefHeight="440.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.unpri.charactermanager.view.CharacterController">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Character Manager" />
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Label fx:id="countLabel" text="Label" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Tambah Karakter" />
+            <Label text="Nama:" />
+            <TextField fx:id="nameField" onAction="#handleSave" />
+            <Label text="Role:" />
+            <ComboBox fx:id="typeCombo" prefWidth="150.0" />
+            <Label text="Level:" />
+            <Spinner fx:id="levelSpinner" editable="true" />
+            <Label fx:id="messageLabel" text="Label" />
+            <Button mnemonicParsing="false" onAction="#handleSave" text="Simpan" />
+            <Button mnemonicParsing="false" onAction="#handleReset" text="Reset" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="cardsBox" prefHeight="200.0" prefWidth="100.0" />
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="statusLabel" text="Label" />
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Label fx:id="avgLevelLabel" text="Label" />
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>
