@@ -9,7 +9,6 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
@@ -38,7 +37,7 @@
                        style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e272e;"/>
 
                 <Label text="Nama Karakter" style="-fx-text-fill: #2f3640;"/>
-                <TextField fx:id="nameField" promptText="Contoh: Arjuna"/>
+                <TextField fx:id="nameField" promptText="Contoh: Arjuna" onAction="#handleSave"/>
 
                 <Label text="Tipe / Role" style="-fx-text-fill: #2f3640;"/>
                 <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
