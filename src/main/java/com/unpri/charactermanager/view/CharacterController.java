@@ -57,15 +57,22 @@ public class CharacterController {
             level = Integer.parseInt(levelSpinner.getEditor().getText().trim());
         } catch (NumberFormatException ex) {
             showError("Level harus berupa angka", levelSpinner);
+            levelSpinner.requestFocus();
             return;
         }
 
         CharacterType role = typeCombo.getValue();
 
         try {
-            manager.addCharacter(new Character(name, role, level));
+            boolean added = manager.addCharacter(new Character(name, role, level));
+            if (!added) {
+                showError("Nama sudah dipakai", nameField);
+                nameField.requestFocus();
+                return;
+            }
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage(), levelSpinner);
+            levelSpinner.requestFocus();
             return;
         }
 
@@ -100,46 +107,81 @@ public class CharacterController {
         var characters = manager.getAllCharacters();
         if (characters.isEmpty()) {
             Label emptyHint = new Label("Belum ada karakter — tambahkan karakter pertama di form");
-            emptyHint.setStyle("-fx-text-fill: #636e72; -fx-font-style: italic;");
+            emptyHint.setStyle("-fx-text-fill: #475569; -fx-font-style: italic; -fx-font-size: 13px;");
             cardsBox.getChildren().add(emptyHint);
         } else {
             for (Character c : characters) {
                 cardsBox.getChildren().add(createCard(c));
             }
         }
+
         int total = manager.getTotalCharacters();
         double avg = manager.getAverageLevel();
         countLabel.setText(total + " karakter");
-        avgLevelLabel.setText(String.format("Rata-rata level: %.1f", avg));
+        if (avgLevelLabel != null) {
+            avgLevelLabel.setText(String.format("Rata-rata level: %.1f", avg));
+        }
         statusLabel.setText("Total: " + total + " karakter  |  Siap");
     }
 
     private Label createCard(Character c) {
-        String info = c.getName() + " | " + c.getType()
-                    + " | Lv." + c.getLevel()
-                    + " | HP:" + c.getHitPoints()
-                    + " | ATK:" + c.getAttackPower();
+        String info = String.format(
+                "%s  •  %s  •  Lv.%d  •  HP: %d  •  ATK: %d",
+                c.getName(), c.getType(), c.getLevel(), c.getHitPoints(), c.getAttackPower()
+        );
+
+        String accent;
+        String bg;
+        switch (c.getType()) {
+            case WARRIOR -> {
+                accent = "#DC2626";
+                bg = "#FEF2F2";
+            }
+            case MAGE -> {
+                accent = "#7C3AED";
+                bg = "#F5F3FF";
+            }
+            case ARCHER -> {
+                accent = "#059669";
+                bg = "#ECFDF5";
+            }
+            default -> {
+                accent = "#0284C7";
+                bg = "#F0F9FF";
+            }
+        }
+
         Label card = new Label(info);
         card.setMaxWidth(Double.MAX_VALUE);
-        card.setStyle("-fx-background-color: #dfe6e9; -fx-background-radius: 6; -fx-padding: 8 12;");
+        card.setStyle(
+                "-fx-background-color: " + bg + ";" +
+                "-fx-text-fill: #0F172A;" +
+                "-fx-font-size: 13px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-border-color: " + accent + ";" +
+                "-fx-border-width: 0 0 0 4;" +
+                "-fx-border-radius: 6;" +
+                "-fx-background-radius: 6;" +
+                "-fx-padding: 10 14;"
+        );
         return card;
     }
 
     private void showError(String text, Control source) {
         messageLabel.setText(text);
-        messageLabel.setStyle("-fx-text-fill: #d63031;");
-        source.setStyle("-fx-border-color: #d63031; -fx-border-width: 2;");
+        messageLabel.setStyle("-fx-text-fill: #B91C1C; -fx-font-weight: bold;");
+        source.setStyle("-fx-border-color: #DC2626; -fx-border-width: 2; -fx-border-radius: 6;");
     }
 
     private void showSuccess(String text) {
         messageLabel.setText(text);
-        messageLabel.setStyle("-fx-text-fill: #0a8f6a;");
+        messageLabel.setStyle("-fx-text-fill: #047857; -fx-font-weight: bold;");
     }
 
     private void clearMessage() {
         messageLabel.setText(" ");
         messageLabel.setStyle("");
-        nameField.setStyle("");
-        levelSpinner.setStyle("");
+        nameField.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 7 10;");
+        levelSpinner.setStyle("-fx-border-color: #94a3b8; -fx-border-radius: 6;");
     }
 }

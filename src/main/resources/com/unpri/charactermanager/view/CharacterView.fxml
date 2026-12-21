@@ -9,41 +9,42 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.view.CharacterController"
-            prefWidth="820" prefHeight="520"
-            style="-fx-background-color: #f4f6f8;">
+            prefWidth="860" prefHeight="540"
+            style="-fx-background-color: #f4f7fb;">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12"
-              style="-fx-background-color: #1e272e; -fx-padding: 14 20;">
+              style="-fx-background-color: #ffffff; -fx-padding: 14 20; -fx-border-color: transparent transparent #dbe3ee transparent; -fx-border-width: 0 0 1 0;">
             <Label text="Character Manager v0.7"
-                   style="-fx-text-fill: #ffffff; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                   style="-fx-text-fill: #0f172a; -fx-font-size: 20px; -fx-font-weight: bold;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="countLabel" text="0 karakter"
-                   style="-fx-text-fill: #00d8d6; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                   style="-fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 999;"/>
         </HBox>
     </top>
 
     <center>
         <HBox spacing="16" style="-fx-padding: 18;">
-            <VBox spacing="10" prefWidth="290"
-                  style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+            <VBox spacing="10" prefWidth="300"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 2);">
                 <Label text="Form Karakter"
-                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e272e;"/>
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
 
-                <Label text="Nama Karakter" style="-fx-text-fill: #2f3640;"/>
-                <TextField fx:id="nameField" promptText="Contoh: Arjuna"/>
+                <Label text="Nama Karakter" style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
+                <TextField fx:id="nameField" promptText="Contoh: Arjuna" onAction="#handleSave"
+                           style="-fx-background-color: #f8fafc; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 7 10;"/>
 
-                <Label text="Tipe / Role" style="-fx-text-fill: #2f3640;"/>
-                <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+                <Label text="Tipe / Role" style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="typeCombo" maxWidth="Infinity"
+                          style="-fx-background-color: #f8fafc; -fx-border-color: #94a3b8; -fx-border-radius: 6;"/>
 
-                <Label text="Level (1 - 99)" style="-fx-text-fill: #2f3640;"/>
+                <Label text="Level (1 - 99)" style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
                 <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity"/>
 
                 <Label fx:id="messageLabel" text=" " wrapText="true"
@@ -51,20 +52,20 @@
 
                 <HBox spacing="10" style="-fx-padding: 6 0 0 0;">
                     <Button text="Simpan" onAction="#handleSave" maxWidth="Infinity" HBox.hgrow="ALWAYS"
-                            style="-fx-background-color: #0984e3; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                            style="-fx-background-color: #0284c7; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
                     <Button text="Reset" onAction="#handleReset"
-                            style="-fx-background-color: #dfe6e9; -fx-text-fill: #2d3436; -fx-cursor: hand;"/>
+                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand;"/>
                 </HBox>
             </VBox>
 
             <VBox spacing="10" HBox.hgrow="ALWAYS"
-                  style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 2);">
                 <HBox alignment="CENTER_LEFT">
                     <Label text="Daftar Karakter"
-                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e272e;"/>
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label fx:id="avgLevelLabel" text="Rata-rata level: 0.0"
-                           style="-fx-font-size: 12px; -fx-text-fill: #636e72; -fx-font-weight: bold;"/>
+                           style="-fx-font-size: 13px; -fx-text-fill: #334155; -fx-font-weight: bold;"/>
                 </HBox>
 
                 <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
@@ -83,9 +84,9 @@
 
     <bottom>
         <HBox alignment="CENTER_LEFT"
-              style="-fx-background-color: #e9ecef; -fx-padding: 8 20; -fx-border-color: #dcdde1; -fx-border-width: 1 0 0 0;">
+              style="-fx-background-color: #eef2f6; -fx-padding: 8 20; -fx-border-color: #cbd5e1 transparent transparent transparent; -fx-border-width: 1 0 0 0;">
             <Label fx:id="statusLabel" text="Total: 0 karakter  |  Siap"
-                   style="-fx-font-size: 12px; -fx-text-fill: #2f3640;"/>
+                   style="-fx-font-size: 12px; -fx-text-fill: #1e293b; -fx-font-weight: bold;"/>
         </HBox>
     </bottom>
 
