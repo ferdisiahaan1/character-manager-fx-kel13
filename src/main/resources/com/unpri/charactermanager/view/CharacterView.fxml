@@ -15,15 +15,15 @@
 
 <BorderPane prefHeight="440.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.unpri.charactermanager.view.CharacterController">
    <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="64.0" prefWidth="200.0" spacing="12.0" style="-fx-background-color: #0F172A; -fx-padding: 14 20 14 20;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #0F172A; -fx-padding: 14 20 14 20;">
          <children>
             <Label text="Character Manager" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="avgLevelLabel" style="-fx-background-color: #1E3A8A; -fx-text-fill: #E0F2FE; -fx-background-radius: 999; -fx-padding: 5 12 5 12; -fx-font-weight: bold;" text="Rata-rata Level: 0" textFill="#e0f2fe">
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="avgLevelLabel" style="-fx-background-color: #1E3A8A; -fx-text-fill: #E0F2FE; -fx-background-radius: 999; -fx-padding: 5 12 5 12; -fx-font-weight: bold;" text="Rata-rata level: 0.0" textFill="#e0f2fe">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
@@ -40,7 +40,7 @@
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="200.0" prefWidth="210.0" spacing="8.0" style="-fx-background-color: #F8FAFC;" BorderPane.alignment="CENTER">
+      <VBox prefWidth="220.0" spacing="8.0" style="-fx-background-color: #F8FAFC;">
          <children>
             <Label text="Tambah Karakter">
                <font>
@@ -50,7 +50,7 @@
             <Label text="Nama:" />
             <TextField fx:id="nameField" onAction="#handleSave" />
             <Label text="Role:" />
-            <ComboBox fx:id="typeCombo" maxWidth="1.7976931348623157E308" prefWidth="150.0" />
+            <ComboBox fx:id="typeCombo" maxWidth="1.7976931348623157E308" />
             <Label text="Level:" />
             <Spinner fx:id="levelSpinner" editable="true" maxWidth="1.7976931348623157E308" />
             <Label fx:id="messageLabel" wrapText="true" />
@@ -67,20 +67,27 @@
       </VBox>
    </left>
    <center>
-      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" style="-fx-background-color: #F1F5F9;">
          <content>
-            <VBox fx:id="cardsBox" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+            <VBox fx:id="cardsBox" spacing="10.0" style="-fx-background-color: #F8FAFC;">
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
+               <children>
+                  <Label text="Daftar Karakter">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+               </children>
             </VBox>
          </content>
       </ScrollPane>
    </center>
    <bottom>
-      <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #F1F5F9;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #F1F5F9;">
          <children>
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="statusLabel" text="Siap" />
          </children>
          <padding>
